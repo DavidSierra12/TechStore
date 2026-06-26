@@ -1,0 +1,135 @@
+/* TechStore Animations */
+
+body {
+  animation: fadeIn .5s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-18px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+/* General */
+.animate-section {
+  animation: fadeInUp .45s ease both;
+}
+.animate-section:nth-child(1) { animation-delay: .05s; }
+.animate-section:nth-child(2) { animation-delay: .1s; }
+.animate-section:nth-child(3) { animation-delay: .15s; }
+.animate-section:nth-child(4) { animation-delay: .2s; }
+
+/* Nav */
+.navbar {
+  animation: fadeIn .4s ease both;
+}
+.nav-item {
+  animation: fadeInLeft .35s ease both;
+}
+.nav-item:nth-child(1) { animation-delay: .05s; }
+.nav-item:nth-child(2) { animation-delay: .1s; }
+.nav-item:nth-child(3) { animation-delay: .15s; }
+.nav-item:nth-child(4) { animation-delay: .2s; }
+.nav-item:nth-child(5) { animation-delay: .25s; }
+.nav-item:nth-child(6) { animation-delay: .3s; }
+
+/* Buttons */
+.btn {
+  transition: transform .18s ease, box-shadow .18s ease, background .2s ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Cards / containers */
+.card, .edit-container, .delete-container, .panel-body {
+  animation: fadeInUp .4s ease both;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card:hover, .edit-container:hover, .delete-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+
+/* Table */
+.panel-header {
+  animation: scaleIn .35s ease both;
+}
+tbody tr {
+  animation: fadeIn .35s ease both;
+}
+tbody tr:nth-child(1) { animation-delay: .02s; }
+tbody tr:nth-child(2) { animation-delay: .07s; }
+tbody tr:nth-child(3) { animation-delay: .12s; }
+tbody tr:nth-child(4) { animation-delay: .17s; }
+tbody tr:nth-child(5) { animation-delay: .22s; }
+tbody tr:nth-child(6) { animation-delay: .27s; }
+tbody tr:hover {
+  background: #f8fafc;
+  transform: scale(1.005);
+  transition: transform .15s ease;
+}
+
+/* Modal / overlay */
+.overlay {
+  animation: fadeIn .2s ease both;
+}
+.modal {
+  animation: scaleIn .25s ease both;
+}
+
+/* Toast */
+.toast {
+  animation: slideInRight .3s ease both;
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Badge */
+.badge {
+  transition: transform .2s ease;
+}
+.badge:hover {
+  transform: scale(1.1);
+}
+
+/* Inputs */
+.form-control {
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.form-control:focus {
+  animation: none;
+  transform: none;
+}
+
+/* Utilities */
+.no-animate * {
+  animation: none !important;
+  transition: none !important;
+}

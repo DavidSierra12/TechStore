@@ -1,0 +1,483 @@
+﻿<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TechStore â€” Acceso</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+    <style>
+        body {
+            background: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-header {
+            background: #1a1d20;
+            border-bottom: 1px solid #1e293b;
+            padding: 14px 24px;
+        }
+
+        .brand-title {
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #3b82f6;
+            font-size: 1.4rem;
+        }
+
+        .auth-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 16px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 430px;
+            background: #1e293b;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid #334155;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 16px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            background: transparent;
+            border-bottom: 3px solid transparent;
+        }
+
+        .auth-tab.active-tab {
+            color: #fff;
+            border-bottom-color: #3b82f6;
+            background: #253045;
+        }
+
+        .auth-tab:hover:not(.active-tab) {
+            background: #243044;
+            color: #cbd5e1;
+        }
+
+        .auth-body {
+            padding: 32px;
+        }
+
+        .form-label {
+            color: #94a3b8;
+            font-size: 0.82rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.9rem;
+        }
+
+        .form-control:focus {
+            background: #0f172a;
+            border-color: #3b82f6;
+            color: #e2e8f0;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+        }
+
+        .form-control::placeholder {
+            color: #475569;
+        }
+
+        .input-icon-wrap {
+            position: relative;
+        }
+
+        .input-icon-wrap .bi {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #475569;
+            font-size: 1rem;
+            pointer-events: none;
+        }
+
+        .input-icon-wrap .form-control {
+            padding-left: 36px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #475569;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .toggle-password:hover { color: #94a3b8; }
+
+        .btn-auth {
+            width: 100%;
+            padding: 11px;
+            font-weight: 600;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .btn-login    { background: #3b82f6; border: none; color: #fff; }
+        .btn-login:hover { background: #2563eb; color: #fff; }
+
+        .btn-register { background: #10b981; border: none; color: #fff; }
+        .btn-register:hover { background: #059669; color: #fff; }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+            color: #475569;
+            font-size: 0.78rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-top: 1px solid #334155;
+        }
+
+        .alert-auth {
+            border-radius: 8px;
+            font-size: 0.83rem;
+            padding: 10px 14px;
+            display: none;
+            margin-bottom: 16px;
+        }
+
+        .spinner-border-sm { width: 1rem; height: 1rem; }
+
+        .footer-note {
+            text-align: center;
+            color: #475569;
+            font-size: 0.75rem;
+            margin-top: 20px;
+        }
+
+        .footer-note a { color: #3b82f6; text-decoration: none; }
+
+        .panel-hidden { display: none; }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="brand-header d-flex align-items-center gap-2">
+        <a href="/" class="text-decoration-none d-flex align-items-center gap-2">
+            <i class="bi bi-cpu text-primary fs-5"></i>
+            <span class="brand-title">TECHSTORE</span>
+        </a>
+        <span class="text-secondary small ms-2">/ Acceso</span>
+    </div>
+
+    <div class="auth-wrapper">
+        <div class="auth-card animate-section">
+
+            <!-- Tabs -->
+            <div class="auth-tabs">
+                <button class="auth-tab active-tab" id="tab-login" onclick="cambiarTab('login')">
+                    <i class="bi bi-box-arrow-in-right me-1"></i> Iniciar sesiÃ³n
+                </button>
+                <button class="auth-tab" id="tab-registro" onclick="cambiarTab('registro')">
+                    <i class="bi bi-person-plus me-1"></i> Crear cuenta
+                </button>
+            </div>
+
+            <div class="auth-body">
+
+                <!-- â”€â”€ PANEL LOGIN â”€â”€ -->
+                <div id="panel-login">
+                    <h5 class="text-white fw-bold mb-1">Bienvenido de nuevo</h5>
+                    <p class="text-secondary small mb-4">Ingresa tus credenciales para continuar.</p>
+
+                    <div class="alert-auth alert alert-danger" id="alert-login"></div>
+                    <div class="alert-auth alert alert-success" id="ok-login"></div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Correo electrÃ³nico</label>
+                        <div class="input-icon-wrap">
+                            <i class="bi bi-envelope"></i>
+                            <input type="email" class="form-control" id="login-correo"
+                                placeholder="ejemplo@correo.com" autocomplete="email">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">ContraseÃ±a</label>
+                        <div class="input-icon-wrap">
+                            <i class="bi bi-lock"></i>
+                            <input type="password" class="form-control" id="login-password"
+                                placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" autocomplete="current-password">
+                            <button class="toggle-password" onclick="togglePass('login-password', this)" type="button">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-auth btn-login" id="btn-login" onclick="hacerLogin()">
+                        Iniciar sesiÃ³n
+                    </button>
+
+                    <div class="footer-note mt-3">
+                        Â¿No tienes cuenta?
+                        <a href="#" onclick="cambiarTab('registro')">RegÃ­strate aquÃ­</a>
+                    </div>
+                </div>
+
+                <!-- â”€â”€ PANEL REGISTRO â”€â”€ -->
+                <div id="panel-registro" class="panel-hidden">
+                    <h5 class="text-white fw-bold mb-1">Crea tu cuenta</h5>
+                    <p class="text-secondary small mb-4">Completa el formulario para registrarte.</p>
+
+                    <div class="alert-auth alert alert-danger" id="alert-registro"></div>
+                    <div class="alert-auth alert alert-success" id="ok-registro"></div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Nombre completo</label>
+                        <div class="input-icon-wrap">
+                            <i class="bi bi-person"></i>
+                            <input type="text" class="form-control" id="reg-nombre"
+                                placeholder="Tu nombre completo" autocomplete="name">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Correo electrÃ³nico</label>
+                        <div class="input-icon-wrap">
+                            <i class="bi bi-envelope"></i>
+                            <input type="email" class="form-control" id="reg-correo"
+                                placeholder="ejemplo@correo.com" autocomplete="email">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">ContraseÃ±a</label>
+                        <div class="input-icon-wrap">
+                            <i class="bi bi-lock"></i>
+                            <input type="password" class="form-control" id="reg-password"
+                                placeholder="MÃ­nimo 6 caracteres" autocomplete="new-password">
+                            <button class="toggle-password" onclick="togglePass('reg-password', this)" type="button">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Confirmar contraseÃ±a</label>
+                        <div class="input-icon-wrap">
+                            <i class="bi bi-lock-fill"></i>
+                            <input type="password" class="form-control" id="reg-confirmar"
+                                placeholder="Repite tu contraseÃ±a" autocomplete="new-password">
+                            <button class="toggle-password" onclick="togglePass('reg-confirmar', this)" type="button">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-auth btn-register" id="btn-registro" onclick="hacerRegistro()">
+                        Crear cuenta
+                    </button>
+
+                    <div class="footer-note mt-3">
+                        Â¿Ya tienes cuenta?
+                        <a href="#" onclick="cambiarTab('login')">Inicia sesiÃ³n</a>
+                    </div>
+                </div>
+
+            </div><!-- /auth-body -->
+        </div><!-- /auth-card -->
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+
+        // â”€â”€ TABS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        function cambiarTab(tab) {
+            const panelLogin    = document.getElementById('panel-login');
+            const panelRegistro = document.getElementById('panel-registro');
+            const tabLogin      = document.getElementById('tab-login');
+            const tabRegistro   = document.getElementById('tab-registro');
+
+            if (tab === 'login') {
+                panelLogin.style.display    = 'block';
+                panelRegistro.style.display = 'none';
+                tabLogin.classList.add('active-tab');
+                tabRegistro.classList.remove('active-tab');
+            } else {
+                panelLogin.style.display    = 'none';
+                panelRegistro.style.display = 'block';
+                tabRegistro.classList.add('active-tab');
+                tabLogin.classList.remove('active-tab');
+            }
+        }
+
+        // â”€â”€ MOSTRAR/OCULTAR CONTRASEÃ‘A â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        function togglePass(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon  = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('bi-eye', 'bi-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('bi-eye-slash', 'bi-eye');
+            }
+        }
+
+        // â”€â”€ ALERTAS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        function mostrarAlerta(id, msg) {
+            const el = document.getElementById(id);
+            el.textContent = msg;
+            el.style.display = 'block';
+        }
+        function ocultarAlertas(prefijo) {
+            ['alert-' + prefijo, 'ok-' + prefijo].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
+        }
+
+        // â”€â”€ LOADING en botÃ³n â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        function setLoading(btnId, loading, textoOriginal) {
+            const btn = document.getElementById(btnId);
+            if (loading) {
+                btn.disabled = true;
+                btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Cargando...`;
+            } else {
+                btn.disabled = false;
+                btn.textContent = textoOriginal;
+            }
+        }
+
+        // â”€â”€ LOGIN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        async function hacerLogin() {
+            ocultarAlertas('login');
+            const correo   = document.getElementById('login-correo').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            if (!correo || !password) {
+                mostrarAlerta('alert-login', 'Por favor completa todos los campos.');
+                return;
+            }
+
+            setLoading('btn-login', true, 'Iniciar sesiÃ³n');
+
+            try {
+                const res  = await fetch('/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ correo, password })
+                });
+                const data = await res.json();
+
+                if (data.ok) {
+                    mostrarAlerta('ok-login', `âœ… ${data.msg} â€” Redirigiendo...`);
+                    document.getElementById('ok-login').style.display = 'block';
+                    // Redirigir segÃºn rol
+                    setTimeout(() => {
+                        window.location.href = data.rol === 'admin' ? '/admin/dashboard' : '/';
+                    }, 1200);
+                } else {
+                    mostrarAlerta('alert-login', data.msg);
+                }
+            } catch (err) {
+                mostrarAlerta('alert-login', 'Error de conexiÃ³n con el servidor.');
+            } finally {
+                setLoading('btn-login', false, 'Iniciar sesiÃ³n');
+            }
+        }
+
+        // â”€â”€ REGISTRO â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        async function hacerRegistro() {
+            ocultarAlertas('registro');
+            const nombre    = document.getElementById('reg-nombre').value.trim();
+            const correo    = document.getElementById('reg-correo').value.trim();
+            const password  = document.getElementById('reg-password').value;
+            const confirmar = document.getElementById('reg-confirmar').value;
+
+            if (!nombre || !correo || !password || !confirmar) {
+                mostrarAlerta('alert-registro', 'Por favor completa todos los campos.');
+                return;
+            }
+            if (password !== confirmar) {
+                mostrarAlerta('alert-registro', 'Las contraseÃ±as no coinciden.');
+                return;
+            }
+            if (password.length < 6) {
+                mostrarAlerta('alert-registro', 'La contraseÃ±a debe tener al menos 6 caracteres.');
+                return;
+            }
+
+            setLoading('btn-registro', true, 'Crear cuenta');
+
+            try {
+                const res  = await fetch('/auth/registro', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nombre, correo, password })
+                });
+                const data = await res.json();
+
+                if (data.ok) {
+                    mostrarAlerta('ok-registro', `âœ… ${data.msg} â€” Redirigiendo...`);
+                    document.getElementById('ok-registro').style.display = 'block';
+                    setTimeout(() => { window.location.href = '/'; }, 1200);
+                } else {
+                    mostrarAlerta('alert-registro', data.msg);
+                }
+            } catch (err) {
+                mostrarAlerta('alert-registro', 'Error de conexiÃ³n con el servidor.');
+            } finally {
+                setLoading('btn-registro', false, 'Crear cuenta');
+            }
+        }
+
+        // â”€â”€ ENTER para submit â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Enter') return;
+            const panelLogin = document.getElementById('panel-login');
+            if (panelLogin.style.display !== 'none') {
+                hacerLogin();
+            } else {
+                hacerRegistro();
+            }
+        });
+
+    </script>
+</body>
+</html>
+

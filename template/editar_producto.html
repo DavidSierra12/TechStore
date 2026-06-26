@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Producto</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <style>
+        .navbar-brand {
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        body {
+            background: #f0f2f5;
+            min-height: 100vh;
+        }
+        .edit-container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        .form-label {
+            font-weight: 600;
+            color: #374151;
+        }
+        .form-control {
+            border: 1.5px solid #e5e7eb;
+            padding: 10px 13px;
+        }
+        .form-control:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+        }
+        .btn-update {
+            background: #2563eb;
+            color: #fff;
+            font-weight: 600;
+            padding: 11px;
+            border: none;
+            border-radius: 9px;
+            transition: background .2s;
+        }
+        .btn-update:hover {
+            background: #1d4ed8;
+            color: #fff;
+        }
+        .btn-cancel {
+            background: #6b7280;
+            color: #fff;
+            font-weight: 600;
+            padding: 11px;
+            border: none;
+            border-radius: 9px;
+            transition: background .2s;
+        }
+        .btn-cancel:hover {
+            background: #4b5563;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+        <div class="container-fluid">
+            <a class="navbar-brand text-primary" href="{{ url_for('inicio') }}">
+                <i class="bi bi-cpu"></i>TECHSTORE
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('inicio') }}">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/productos">Productos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/registro_producto">Registrar Producto</a>
+                    </li>
+                </ul>
+            </div>
+    </div>
+</nav>
+
+{% if session.usuario_id %}
+<div class="row mb-2">
+    <div class="col-12">
+        <div class="alert alert-success py-2 mb-0 text-center" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border: none;">
+            <i class="bi bi-person-check-fill me-2"></i>
+            <strong>Bienvenido {{ session.usuario_nombre }}</strong>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+    <div class="edit-container animate-section">
+        <h2 class="mb-4 text-center"><i class="bi bi-pencil-square"></i> Editar Producto</h2>
+        
+        <form method="POST" action="{{ url_for('editar_producto', codigo=producto.codigo) }}">
+            <div class="mb-3">
+                <label class="form-label">Código</label>
+                <input type="text" name="codigo" class="form-control" value="{{ producto.codigo }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Nombre</label>
+                <input type="text" name="nombre" class="form-control" value="{{ producto.nombre }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Precio</label>
+                <input type="number" name="precio" class="form-control" value="{{ producto.precio }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Categoría</label>
+                <select name="categoria" class="form-control" required>
+                    <option value="">Seleccionar categoría</option>
+                    <option value="Computadores" {% if producto.categoria == 'Computadores' %}selected{% endif %}>Computadores</option>
+                    <option value="Accesorios" {% if producto.categoria == 'Accesorios' %}selected{% endif %}>Accesorios</option>
+                    <option value="Monitores" {% if producto.categoria == 'Monitores' %}selected{% endif %}>Monitores</option>
+                    <option value="Periféricos" {% if producto.categoria == 'Periféricos' %}selected{% endif %}>Periféricos</option>
+                    <option value="Almacenamiento" {% if producto.categoria == 'Almacenamiento' %}selected{% endif %}>Almacenamiento</option>
+                </select>
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+                <button type="submit" class="btn btn-update">
+                    <i class="bi bi-check-circle"></i> Actualizar Producto
+                </button>
+                <a href="{{ url_for('productos') }}" class="btn btn-cancel">
+                    <i class="bi bi-x-circle"></i> Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,497 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contacto | TechStore</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+
+</head>
+
+<body>
+
+<!--================== NAVBAR ==================-->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+    <div class="container-fluid">
+        <a class="navbar-brand text-primary" href="{{ url_for('inicio') }}">
+            <i class="bi bi-cpu"></i>TECHSTORE
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('inicio') }}">Inicio</a>
+                </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/productos">Productos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/registro_producto">Registrar Producto</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('servicios') }}">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('nosotros') }}">Nosotros</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="{{ url_for('contacto') }}">Contacto</a>
+                    </li>
+            </ul>
+            <form class="d-flex me-3 mb-2" role="search">
+                <div class="input-group">
+                    <input class="form-control form-control-sm" type="search" placeholder="Buscar producto...">
+                    <button class="btn btn-outline-primary btn-sm" type="submit"><i class="bi bi-search"></i></button>
+                </div>
+            </form>
+            <div class="d-lg-none mb-2">
+                <a href="#" class="btn btn-outline-warning text-white position-relative w-100">
+                    <i class="bi bi-cart"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                </a>
+            </div>
+            <div class="d-flex">
+                {% if session.usuario_id %}
+                    <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-danger w-100 w-lg-auto mt-2 mt-lg-0">Cerrar sesiÃ³n</a>
+                {% else %}
+                    <a href="{{ url_for('login_page') }}" class="btn btn-outline-primary w-100 w-lg-auto mt-2 mt-lg-0">Iniciar sesiÃ³n</a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="d-none d-lg-flex ms-2">
+            <a href="#" class="text-white position-relative">
+                <i class="bi bi-cart"></i>
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
+{% if session.usuario_id %}
+<div class="row mb-2">
+    <div class="col-12">
+        <div class="alert alert-success py-2 mb-0 text-center" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border: none;">
+            <i class="bi bi-person-check-fill me-2"></i>
+            <strong>Bienvenido {{ session.usuario_nombre }}</strong>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!--================== HERO ==================-->
+
+<section class="bg-primary text-white py-5">
+
+    <div class="container text-center">
+
+        <h1 class="display-4 fw-bold">
+
+            ContÃ¡ctanos
+
+        </h1>
+
+        <p class="lead">
+
+            Estamos disponibles para responder tus inquietudes y ayudarte en todo lo que necesites.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!--================== CONTACTO ==================-->
+
+<section class="container py-5">
+
+    <div class="row">
+
+        <!-- FORMULARIO -->
+
+        <div class="col-lg-7">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h4>
+
+                        EnvÃ­anos un mensaje
+
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+
+                                    Nombre
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    placeholder="Ingrese su nombre">
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+
+                                    Correo electrÃ³nico
+
+                                </label>
+
+                                <input
+                                    type="email"
+                                    class="form-control"
+                                    placeholder="correo@ejemplo.com">
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Asunto
+
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control">
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Mensaje
+
+                            </label>
+
+                            <textarea
+                                class="form-control"
+                                rows="6"></textarea>
+
+                        </div>
+
+                        <button class="btn btn-primary">
+
+                            <i class="bi bi-send-fill"></i>
+
+                            Enviar mensaje
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- INFORMACIÃ“N -->
+
+        <div class="col-lg-5">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-dark text-white">
+
+                    <h4>
+
+                        InformaciÃ³n
+
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+
+                        <i class="bi bi-geo-alt-fill text-primary"></i>
+
+                        MedellÃ­n - Colombia
+
+                    </p>
+
+                    <p>
+
+                        <i class="bi bi-envelope-fill text-primary"></i>
+
+                        info@techstore.com
+
+                    </p>
+
+                    <p>
+
+                        <i class="bi bi-telephone-fill text-primary"></i>
+
+                        (+57) 300 123 4567
+
+                    </p>
+
+                    <p>
+
+                        <i class="bi bi-clock-fill text-primary"></i>
+
+                        Lunes a Viernes
+
+                        <br>
+
+                        8:00 AM - 6:00 PM
+
+                    </p>
+
+                    <hr>
+
+                    <h5>
+
+                        SÃ­guenos
+
+                    </h5>
+
+                    <a href="#" class="btn btn-outline-primary me-2">
+
+                        <i class="bi bi-facebook"></i>
+
+                    </a>
+
+                    <a href="#" class="btn btn-outline-danger me-2">
+
+                        <i class="bi bi-instagram"></i>
+
+                    </a>
+
+                    <a href="#" class="btn btn-outline-dark me-2">
+
+                        <i class="bi bi-twitter-x"></i>
+
+                    </a>
+
+                    <a href="#" class="btn btn-outline-primary">
+
+                        <i class="bi bi-linkedin"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--================== MAPA ==================-->
+
+<section class="container mb-5">
+
+    <h2 class="text-center mb-4">
+
+        Nuestra ubicaciÃ³n
+
+    </h2>
+
+    <div class="ratio ratio-16x9 shadow">
+
+        <iframe
+            src="https://www.google.com/maps?q=MedellÃ­n&output=embed"
+            loading="lazy">
+
+        </iframe>
+
+    </div>
+
+</section>
+
+<!--================== FAQ ==================-->
+
+<section class="container mb-5">
+
+    <h2 class="text-center mb-4">
+
+        Preguntas Frecuentes
+
+    </h2>
+
+    <div class="accordion" id="faq">
+
+        <div class="accordion-item">
+
+            <h2 class="accordion-header">
+
+                <button class="accordion-button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#uno">
+
+                    Â¿CuÃ¡nto tarda un envÃ­o?
+
+                </button>
+
+            </h2>
+
+            <div id="uno"
+                 class="accordion-collapse collapse show">
+
+                <div class="accordion-body">
+
+                    Entre 2 y 5 dÃ­as hÃ¡biles dependiendo de la ciudad.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="accordion-item">
+
+            <h2 class="accordion-header">
+
+                <button class="accordion-button collapsed"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#dos">
+
+                    Â¿Los productos tienen garantÃ­a?
+
+                </button>
+
+            </h2>
+
+            <div id="dos"
+                 class="accordion-collapse collapse">
+
+                <div class="accordion-body">
+
+                    SÃ­. Todos nuestros productos cuentan con garantÃ­a.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="accordion-item">
+
+            <h2 class="accordion-header">
+
+                <button class="accordion-button collapsed"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#tres">
+
+                    Â¿QuÃ© medios de pago aceptan?
+
+                </button>
+
+            </h2>
+
+            <div id="tres"
+                 class="accordion-collapse collapse">
+
+                <div class="accordion-body">
+
+                    Tarjetas dÃ©bito, crÃ©dito, PSE y transferencias bancarias.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--================== CTA ==================-->
+
+<section class="bg-primary text-white py-5">
+
+    <div class="container text-center">
+
+        <h2>
+
+            Â¿Necesitas asesorÃ­a personalizada?
+
+        </h2>
+
+        <p class="lead">
+
+            Nuestro equipo estÃ¡ listo para ayudarte.
+
+        </p>
+
+        <a href="#" class="btn btn-light btn-lg">
+
+            Hablar con un asesor
+
+        </a>
+
+    </div>
+
+</section>
+
+<!--================== FOOTER ==================-->
+
+<footer class="bg-dark text-white text-center py-4">
+
+    <div class="container">
+
+        <h5>
+
+            TechStore
+
+        </h5>
+
+        <p>
+
+            TecnologÃ­a de calidad al alcance de todos.
+
+        </p>
+
+        <hr class="bg-white">
+
+        <p class="mb-0">
+
+            Â© 2026 TechStore | Todos los derechos reservados
+
+        </p>
+
+    </div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
